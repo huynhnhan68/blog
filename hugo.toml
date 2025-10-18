@@ -1,0 +1,9 @@
+baseURL = 'https://example.com/'
+relativeURLs = true 
+canonifyURLs = true 
+languageCode = 'en-us'
+title = 'My New Hugo Site'
+theme = "PaperMod"
+
+[params]
+hero_image="/image/blog.jpg"

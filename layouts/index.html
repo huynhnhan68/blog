@@ -1,0 +1,27 @@
+{{define "main"}}
+<section class="hero" {{with .Site.Params.hero_image}} style="background-image: url('{{.}}');" {{end}} >
+    <div class="container">
+        <h1 class="hero-title">Welcome to My Blog Website</h1>
+        <p class="hero-text">
+        Discover a world of insightful articles, tutorials, and creative ideas.
+        Stay updated with the latest trends, tips, and stories that inspire.
+        Dive in and explore content crafted to fuel your curiosity and knowledge.
+        </p>
+    </div>
+</section>
+
+<h1>Latest Posts</h1>
+{{range $i, $p := first 10 (where .Site.RegularPages "Type" "blog")}}
+<div class="blog-preview {{if modBool $i 2}}reverse{{end}}"   >
+    {{with $p.Params.image}}
+    <img src="{{.}}" alt="{{$p.Title}}">
+    {{end}}
+
+    <div class="content">
+        <h2>{{$p.Title}} </h2>
+        <p> {{$p.Summary}} </p>
+        <a href="{{$p.RelPermalink}}" class="read-more">Read More →</a>
+    </div>
+</div>
+{{end}}
+{{end}}
